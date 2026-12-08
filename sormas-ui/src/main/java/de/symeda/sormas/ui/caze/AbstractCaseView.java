@@ -78,16 +78,14 @@ public abstract class AbstractCaseView extends AbstractEditAllowedDetailView<Cas
 				Disease.LATENT_TUBERCULOSIS)));
 
 	public static final Set<Disease> NON_LUX_CLINICAL_COURSE_DISABLED_DISEASES =
-		Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.LATENT_TUBERCULOSIS, Disease.INFLUENZA)));
-
+			Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.LATENT_TUBERCULOSIS, Disease.INFLUENZA, Disease.MEASLES)));
 	public static final Set<Disease> THERAPY_DISABLED_DISEASES =
 		Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.MEASLES, Disease.GIARDIASIS, Disease.CRYPTOSPORIDIOSIS)));
 
 	public static final Set<Disease> SYMPTOMS_DISABLED_DISEASES =
 		Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.INFLUENZA, Disease.LATENT_TUBERCULOSIS)));
 	public static final Set<Disease> HOSPITALIZATION_DISABLED_DISEASES =
-		Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.LATENT_TUBERCULOSIS)));
-
+			Collections.unmodifiableSet(new HashSet<>(Arrays.asList(Disease.LATENT_TUBERCULOSIS, Disease.MEASLES)));
 	private Boolean hasOutbreak;
 	private boolean caseFollowupEnabled;
 
@@ -211,15 +209,17 @@ public abstract class AbstractCaseView extends AbstractEditAllowedDetailView<Cas
 			if (UiUtil.enabled(FeatureType.VIEW_TAB_CASES_SYMPTOMS) && !SYMPTOMS_DISABLED_DISEASES.contains(caze.getDisease())) {
 				menu.addView(CaseSymptomsView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.SYMPTOMS), params);
 			}
-			if (UiUtil.enabled(FeatureType.VIEW_TAB_CASES_EPIDEMIOLOGICAL_DATA) && caze.getDisease() != Disease.CONGENITAL_RUBELLA) {
-				menu.addView(CaseEpiDataView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.EPI_DATA), params);
+			if (UiUtil.enabled(FeatureType.VIEW_TAB_CASES_EPIDEMIOLOGICAL_DATA)
+					&& caze.getDisease() != Disease.CONGENITAL_RUBELLA
+					&& caze.getDisease() != Disease.MEASLES) {				menu.addView(CaseEpiDataView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.EPI_DATA), params);
 			}
 			if (UiUtil.permitted(FeatureType.VIEW_TAB_CASES_THERAPY, UserRight.THERAPY_VIEW)
-				&& !caze.checkIsUnreferredPortHealthCase()
-				&& UiUtil.enabled(FeatureType.CLINICAL_MANAGEMENT)
-				&& (!(FacadeProvider.getConfigFacade().isConfiguredCountry(CountryHelper.COUNTRY_CODE_LUXEMBOURG)
+					&& !caze.checkIsUnreferredPortHealthCase()
+					&& UiUtil.enabled(FeatureType.CLINICAL_MANAGEMENT)
+					&& caze.getDisease() != Disease.MEASLES
+					&& (!(FacadeProvider.getConfigFacade().isConfiguredCountry(CountryHelper.COUNTRY_CODE_LUXEMBOURG)
 					&& THERAPY_DISABLED_DISEASES.contains(caze.getDisease())))
-				&& Disease.INFLUENZA != caze.getDisease()) {
+					&& Disease.INFLUENZA != caze.getDisease()) {
 				// Therapy view is not available for Luxembourg for Measles, IMI, IPI, Gradiastis & Cryptosporidiosis cases.
 				// But for other countries, it should be available for the above diseases
 				// Therapy view is not available for all countries Influenza cases. #13708
