@@ -294,7 +294,7 @@ public class LoginScreen extends CssLayout {
 		CssStyles.style(poweredByLabel, CssStyles.LOGIN_HEADLINELABEL, CssStyles.H2, CssStyles.VSPACE_NONE);
 		loginSidebarLayout.addComponent(poweredByLabel);
 
-		GridLayout poweredByLayout = new GridLayout(isCustomBranding ? 2 : 1, 1);
+		GridLayout poweredByLayout = new GridLayout(isCustomBranding ? 2 : 1, 2);
 		CssStyles.style(poweredByLayout, CssStyles.LOGIN_LOGOCONTAINER);
 		poweredByLayout.setDefaultComponentAlignment(Alignment.MIDDLE_CENTER);
 		poweredByLayout.setWidth(100, Unit.PERCENTAGE);
@@ -314,6 +314,10 @@ public class LoginScreen extends CssLayout {
 		Image imgSormasFoundation = new Image(null, new ThemeResource("img/sormas-foundation-logo.png"));
 		imgSormasFoundation.setWidth(isCustomBranding ? CUSTOM_BRANDING_LOGO_WIDTH : LOGO_WIDTH, Unit.PIXELS);
 		poweredByLayout.addComponent(imgSormasFoundation);
+
+		Image oceanNetImg = new Image(null, new ThemeResource("img/oceannet-logo.png"));
+		oceanNetImg.setWidth(157, Unit.PIXELS);
+		poweredByLayout.addComponent(oceanNetImg, 0, 1);
 
 		loginSidebarLayout.addComponent(poweredByLayout);
 
