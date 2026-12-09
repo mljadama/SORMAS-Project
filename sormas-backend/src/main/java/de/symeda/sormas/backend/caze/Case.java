@@ -75,9 +75,11 @@ import de.symeda.sormas.api.externaldata.HasExternalData;
 import de.symeda.sormas.api.immunization.InformationReliability;
 import de.symeda.sormas.api.infrastructure.facility.FacilityType;
 import de.symeda.sormas.api.sample.PathogenSpecie;
+import de.symeda.sormas.api.sample.FinalClassification;
 import de.symeda.sormas.api.utils.FieldConstraints;
 import de.symeda.sormas.api.utils.PersonalData;
 import de.symeda.sormas.api.utils.YesNoUnknown;
+import de.symeda.sormas.api.utils.YesNo;
 import de.symeda.sormas.backend.caze.maternalhistory.MaternalHistory;
 import de.symeda.sormas.backend.caze.porthealthinfo.PortHealthInfo;
 import de.symeda.sormas.backend.caze.surveillancereport.SurveillanceReport;
@@ -481,6 +483,10 @@ public class Case extends CoreAdo implements IsCase, SormasToSormasShareable, Ha
 	private String otherDiagnosticCriteria;
 	// Mumps changes
 	private Boolean excludeFromReporting;
+	private YesNo measlesCommunityInvestigation;
+	private String measlesInvestigationResults;
+	private YesNo sourceOfInfectionIdentified;
+	private FinalClassification finalClassification;
 
 	public static Case build() {
 		Case caze = new Case();
@@ -2016,6 +2022,42 @@ public class Case extends CoreAdo implements IsCase, SormasToSormasShareable, Ha
 
 	public void setExcludeFromReporting(Boolean excludeFromReporting) {
 		this.excludeFromReporting = excludeFromReporting;
+	}
+
+	@Enumerated(EnumType.STRING)
+	public YesNo getMeaslesCommunityInvestigation() {
+		return measlesCommunityInvestigation;
+	}
+
+	public void setMeaslesCommunityInvestigation(YesNo measlesCommunityInvestigation) {
+		this.measlesCommunityInvestigation = measlesCommunityInvestigation;
+	}
+
+	@Column(length = CHARACTER_LIMIT_DEFAULT)
+	public String getMeaslesInvestigationResults() {
+		return measlesInvestigationResults;
+	}
+
+	public void setMeaslesInvestigationResults(String measlesInvestigationResults) {
+		this.measlesInvestigationResults = measlesInvestigationResults;
+	}
+
+	@Enumerated(EnumType.STRING)
+	public YesNo getSourceOfInfectionIdentified() {
+		return sourceOfInfectionIdentified;
+	}
+
+	public void setSourceOfInfectionIdentified(YesNo sourceOfInfectionIdentified) {
+		this.sourceOfInfectionIdentified = sourceOfInfectionIdentified;
+	}
+
+	@Enumerated(EnumType.STRING)
+	public FinalClassification getFinalClassification() {
+		return finalClassification;
+	}
+
+	public void setFinalClassification(FinalClassification finalClassification) {
+		this.finalClassification = finalClassification;
 	}
 
 }

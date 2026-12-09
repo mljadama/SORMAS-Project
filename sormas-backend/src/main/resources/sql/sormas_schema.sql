@@ -18640,4 +18640,17 @@ ALTER TABLE exposures ENABLE TRIGGER versioning_trigger;
 
 INSERT INTO schema_version (version_number, comment) VALUES (696, '#14495 - Fill the exposure pathway and setting for retired activities');
 
+-- Measles final classification
+ ALTER TABLE cases ADD COLUMN IF NOT EXISTS measlescommunityinvestigation varchar(255);
+ ALTER TABLE cases ADD COLUMN IF NOT EXISTS measlesinvestigationresults varchar(512);
+ ALTER TABLE cases ADD COLUMN IF NOT EXISTS sourceofinfectionidentified varchar(255);
+ ALTER TABLE cases ADD COLUMN IF NOT EXISTS finalclassification varchar(255);
+ ALTER TABLE cases_history ADD COLUMN IF NOT EXISTS measlescommunityinvestigation varchar(255);
+ ALTER TABLE cases_history ADD COLUMN IF NOT EXISTS measlesinvestigationresults varchar(512);
+ ALTER TABLE cases_history ADD COLUMN IF NOT EXISTS sourceofinfectionidentified varchar(255);
+ ALTER TABLE cases_history ADD COLUMN IF NOT EXISTS finalclassification varchar(255);
+
+ INSERT INTO schema_version (version_number, comment) VALUES (697, 'Measles final classification on cases');
+
+
 -- *** Insert new sql commands BEFORE this line. Remember to always consider _history tables. ***

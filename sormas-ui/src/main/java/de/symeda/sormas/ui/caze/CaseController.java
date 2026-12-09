@@ -57,6 +57,8 @@ import de.symeda.sormas.api.Disease;
 import de.symeda.sormas.api.DiseaseHelper;
 import de.symeda.sormas.api.FacadeProvider;
 import de.symeda.sormas.api.caze.CaseBulkEditData;
+import de.symeda.sormas.api.caze.CaseClassification;
+import de.symeda.sormas.api.sample.FinalClassification;
 import de.symeda.sormas.api.caze.CaseCriteria;
 import de.symeda.sormas.api.caze.CaseDataDto;
 import de.symeda.sormas.api.caze.CaseFacade;
@@ -189,6 +191,7 @@ public class CaseController {
 		if (UiUtil.permitted(UserRight.CONTACT_VIEW)) {
 			navigator.addView(CaseContactsView.VIEW_NAME, CaseContactsView.class);
 		}
+		navigator.addView(CaseFinalClassificationView.VIEW_NAME, CaseFinalClassificationView.class);
 		navigator.addView(HospitalizationView.VIEW_NAME, HospitalizationView.class);
 		navigator.addView(CaseEpiDataView.VIEW_NAME, CaseEpiDataView.class);
 		if (UiUtil.permitted(UserRight.THERAPY_VIEW)) {
@@ -1439,6 +1442,38 @@ public class CaseController {
 		editView.addCommitListener(() -> {
 			CaseDataDto cazeDto = FacadeProvider.getCaseFacade().getCaseDataByUuid(caseUuid);
 			cazeDto.setSymptoms(symptomsForm.getValue());
+			saveCase(cazeDto);
+		});
+
+		return editView;
+	}
+	public CommitDiscardWrapperComponent<CaseFinalClassificationForm> getFinalClassificationEditComponent(final String caseUuid, ViewMode viewMode) {
+
+		CaseDataDto caseDataDto = findCase(caseUuid);
+
+		CaseFinalClassificationForm finalClassificationForm = new CaseFinalClassificationForm(
+				caseDataDto.getDisease(),
+				viewMode,
+				caseDataDto.isPseudonymized(),
+				caseDataDto.isInJurisdiction());
+		finalClassificationForm.setValue(caseDataDto);
+
+		CommitDiscardWrapperComponent<CaseFinalClassificationForm> editView = new CommitDiscardWrapperComponent<>(
+				finalClassificationForm,
+				UiUtil.permitted(UserRight.CASE_EDIT),
+				finalClassificationForm.getFieldGroup());
+
+		editView.addCommitListener(() -> {
+			CaseDataDto cazeDto = FacadeProvider.getCaseFacade().getCaseDataByUuid(caseUuid);
+			FinalClassification finalClassification = finalClassificationForm.getValue().getFinalClassification();
+			cazeDto.setFinalClassification(finalClassification);
+			cazeDto.setMeaslesCommunityInvestigation(finalClassificationForm.getValue().getMeaslesCommunityInvestigation());
+			cazeDto.setMeaslesInvestigationResults(finalClassificationForm.getValue().getMeaslesInvestigationResults());
+			cazeDto.setSourceOfInfectionIdentified(finalClassificationForm.getValue().getSourceOfInfectionIdentified());
+			if (finalClassification == FinalClassification.LAB_CONFIRMED
+					|| finalClassification == FinalClassification.CONFIRMED_BY_EPIDEMIOLOGICAL_LINKAGE) {
+				cazeDto.setCaseClassification(CaseClassification.CONFIRMED);
+			}
 			saveCase(cazeDto);
 		});
 

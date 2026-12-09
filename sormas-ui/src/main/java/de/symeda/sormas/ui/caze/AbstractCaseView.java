@@ -248,15 +248,24 @@ public abstract class AbstractCaseView extends AbstractEditAllowedDetailView<Cas
 					params);
 			}
 
-			if (UiUtil.permitted(FeatureType.SAMPLES_LAB, UserRight.SAMPLE_VIEW) && !caze.checkIsUnreferredPortHealthCase()) {
-				menu.addView(CaseLabResultsView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.LAB_RESULTS), params);
-			}
+            if (UiUtil.permitted(FeatureType.SAMPLES_LAB, UserRight.SAMPLE_VIEW)
+                    && !caze.checkIsUnreferredPortHealthCase()
+                    && caze.getDisease() != Disease.MEASLES) {
+                menu.addView(CaseLabResultsView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.LAB_RESULTS), params);
+            }
 		}
-		if (FacadeProvider.getDiseaseConfigurationFacade().hasFollowUp(caze.getDisease())
-			&& UiUtil.permitted(UserRight.CONTACT_VIEW)
-			&& !caze.checkIsUnreferredPortHealthCase()) {
-			menu.addView(CaseContactsView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, Captions.caseContacts), params);
-		}
+        if (FacadeProvider.getDiseaseConfigurationFacade().hasFollowUp(caze.getDisease())
+                && UiUtil.permitted(UserRight.CONTACT_VIEW)
+                && !caze.checkIsUnreferredPortHealthCase()) {
+            menu.addView(CaseContactsView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, Captions.caseContacts), params);
+        }
+
+        if (caze.getDisease() == Disease.MEASLES) {
+            menu.addView(
+                    CaseFinalClassificationView.VIEW_NAME,
+                    I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.FINAL_CLASSIFICATION),
+                    params);
+        }
 
 		if (caze.getExternalData() != null && !caze.getExternalData().isEmpty()) {
 			menu.addView(CaseExternalDataView.VIEW_NAME, I18nProperties.getPrefixCaption(CaseDataDto.I18N_PREFIX, CaseDataDto.EXTERNAL_DATA), params);

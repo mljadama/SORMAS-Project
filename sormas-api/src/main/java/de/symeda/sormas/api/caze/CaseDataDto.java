@@ -64,6 +64,7 @@ import de.symeda.sormas.api.person.PersonDto;
 import de.symeda.sormas.api.person.PersonReferenceDto;
 import de.symeda.sormas.api.person.notifier.NotifierReferenceDto;
 import de.symeda.sormas.api.sample.PathogenSpecie;
+import de.symeda.sormas.api.sample.FinalClassification;
 import de.symeda.sormas.api.sormastosormas.S2SIgnoreProperty;
 import de.symeda.sormas.api.sormastosormas.SormasToSormasConfig;
 import de.symeda.sormas.api.sormastosormas.SormasToSormasShareableDto;
@@ -85,6 +86,7 @@ import de.symeda.sormas.api.utils.Outbreaks;
 import de.symeda.sormas.api.utils.PersonalData;
 import de.symeda.sormas.api.utils.SensitiveData;
 import de.symeda.sormas.api.utils.YesNoUnknown;
+import de.symeda.sormas.api.utils.YesNo;
 import de.symeda.sormas.api.utils.pseudonymization.Pseudonymizer;
 import de.symeda.sormas.api.utils.pseudonymization.valuepseudonymizers.LatitudePseudonymizer;
 import de.symeda.sormas.api.utils.pseudonymization.valuepseudonymizers.LongitudePseudonymizer;
@@ -253,6 +255,10 @@ public class CaseDataDto extends SormasToSormasShareableDto implements IsCase {
 	public static final String TREATMENT_START_DATE = "treatmentStartDate";
 
 	public static final String EXCLUDE_FROM_REPORTING = "excludeFromReporting";
+	public static final String MEASLES_COMMUNITY_INVESTIGATION = "measlesCommunityInvestigation";
+	public static final String MEASLES_INVESTIGATION_RESULTS = "measlesInvestigationResults";
+	public static final String SOURCE_OF_INFECTION_IDENTIFIED = "sourceOfInfectionIdentified";
+	public static final String FINAL_CLASSIFICATION = "finalClassification";
 
 	// Fields are declared in the order they should appear in the import template
 
@@ -734,6 +740,23 @@ public class CaseDataDto extends SormasToSormasShareableDto implements IsCase {
 
 	@HideForCountriesExcept(countries = COUNTRY_CODE_LUXEMBOURG)
 	private Boolean excludeFromReporting;
+
+	@Diseases({
+			Disease.MEASLES })
+	private YesNo measlesCommunityInvestigation;
+
+	@Diseases({
+			Disease.MEASLES })
+	@Size(max = FieldConstraints.CHARACTER_LIMIT_DEFAULT, message = Validations.textTooLong)
+	private String measlesInvestigationResults;
+
+	@Diseases({
+			Disease.MEASLES })
+	private YesNo sourceOfInfectionIdentified;
+
+	@Diseases({
+			Disease.MEASLES })
+	private FinalClassification finalClassification;
 
 	public static CaseDataDto build(PersonReferenceDto person, Disease disease) {
 		return build(person, disease, HealthConditionsDto.build());
@@ -2033,6 +2056,38 @@ public class CaseDataDto extends SormasToSormasShareableDto implements IsCase {
 
 	public void setExcludeFromReporting(Boolean excludeFromReporting) {
 		this.excludeFromReporting = excludeFromReporting;
+	}
+
+	public YesNo getMeaslesCommunityInvestigation() {
+		return measlesCommunityInvestigation;
+	}
+
+	public void setMeaslesCommunityInvestigation(YesNo measlesCommunityInvestigation) {
+		this.measlesCommunityInvestigation = measlesCommunityInvestigation;
+	}
+
+	public String getMeaslesInvestigationResults() {
+		return measlesInvestigationResults;
+	}
+
+	public void setMeaslesInvestigationResults(String measlesInvestigationResults) {
+		this.measlesInvestigationResults = measlesInvestigationResults;
+	}
+
+	public YesNo getSourceOfInfectionIdentified() {
+		return sourceOfInfectionIdentified;
+	}
+
+	public void setSourceOfInfectionIdentified(YesNo sourceOfInfectionIdentified) {
+		this.sourceOfInfectionIdentified = sourceOfInfectionIdentified;
+	}
+
+	public FinalClassification getFinalClassification() {
+		return finalClassification;
+	}
+
+	public void setFinalClassification(FinalClassification finalClassification) {
+		this.finalClassification = finalClassification;
 	}
 
 	@JsonIgnore
